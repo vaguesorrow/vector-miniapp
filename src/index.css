@@ -1,0 +1,110 @@
+:root {
+  --accent: #ffe100;
+  --ink: #000;
+  --paper: #fff;
+  font: 18px/1.45 "Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+a { color: inherit; }
+
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: min(100% - 32px, 720px);
+  margin-inline: auto;
+}
+
+.masthead {
+  padding-block: 12px;
+  background: var(--accent);
+  border-bottom: 1px solid currentColor;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+main {
+  padding-block: 24px 48px;
+  overflow-wrap: anywhere;
+}
+
+h1, h2 {
+  margin: 0;
+  line-height: 1.05;
+}
+
+h1 {
+  margin-bottom: 24px;
+  font-size: clamp(2.25rem, 7vw, 3.5rem);
+}
+
+h2 { font-size: 1.5rem; }
+
+.cards {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: block;
+  border: 1px solid currentColor;
+  text-decoration: none;
+}
+
+.card:hover h2, .card:focus-visible h2 { text-decoration: underline; }
+
+.card-copy { padding: 16px; }
+
+.card-copy p { margin: 8px 0 0; }
+
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.card .cover {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid currentColor;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 24px;
+  padding: 9px 12px;
+  background: var(--accent);
+  border: 1px solid currentColor;
+  font-weight: 700;
+}
+
+.article-body { margin-top: 24px; }
+
+.article-body img { max-width: 100%; height: auto; }
+
+.article-body pre, .article-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.article-body blockquote {
+  margin-inline: 0;
+  padding-left: 16px;
+  border-left: 4px solid var(--accent);
+}
+
+.article-body .ql-align-center { text-align: center; }
+.article-body .ql-align-right { text-align: right; }
+.article-body .ql-align-justify { text-align: justify; }

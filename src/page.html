@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= page === 'index' ? 'Статьи' : 'Статья' %> — Вектор</title>
+  </head>
+  <body data-page="<%= page %>">
+    <header class="masthead">
+      <div class="wrap">Вектор</div>
+    </header>
+    <main class="wrap">
+      <% if (page === 'article') { %>
+      <a class="back" href="./">← К статьям</a>
+      <% } else { %>
+      <h1>Статьи</h1>
+      <% } %>
+      <p id="status" role="status">Загрузка…</p>
+      <div id="content"></div>
+    </main>
+  </body>
+</html>
