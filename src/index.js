@@ -1,5 +1,6 @@
 import DOMPurify from 'dompurify'
 import { marked } from 'marked'
+import { applyArticleTypography } from './article_typography.js'
 import './index.css'
 
 const status = document.querySelector('#status')
@@ -37,7 +38,7 @@ function appendCover(container, coverUrl, lazy = false) {
 
 function renderList(articles) {
   if (!articles.length) {
-    status.textContent = 'Пока нет опубликованных статей.'
+    status.textContent = 'пока нет опубликованных статей.'
     return
   }
 
@@ -77,6 +78,18 @@ function renderArticle(article) {
     FORBID_TAGS: ['form', 'button', 'input', 'select', 'textarea', 'style'],
     FORBID_ATTR: ['style', 'contenteditable', 'srcset']
   })
+  const articleUrl = new URL(article.source_path ?? `/articles/${encodeURIComponent(article.id)}`, __MEDIA_ORIGIN__)
+  for (const link of fragment.querySelectorAll('a[href]')) {
+    const href = link.getAttribute('href').trim()
+    if (!href || href.startsWith('#')) continue
+
+    try {
+      link.href = new URL(href, articleUrl).href
+    } catch {
+      link.removeAttribute('href')
+    }
+  }
+
   for (const image of fragment.querySelectorAll('img')) {
     const url = httpUrl(image.getAttribute('src'))
     if (url) {
@@ -88,6 +101,7 @@ function renderArticle(article) {
     }
   }
   body.append(fragment)
+  applyArticleTypography(body)
   page.append(body)
   content.replaceChildren(page)
   status.hidden = true
@@ -97,7 +111,7 @@ async function load() {
   const isArticle = document.body.dataset.page === 'article'
   const id = new URLSearchParams(location.search).get('id')
   if (isArticle && !/^\d+$/.test(id ?? '')) {
-    status.textContent = 'Статья недоступна.'
+    status.textContent = 'статья недоступна.'
     return
   }
 
@@ -107,7 +121,7 @@ async function load() {
       headers: { Accept: 'application/json' }
     })
     if (response.status === 404 && isArticle) {
-      status.textContent = 'Статья недоступна.'
+      status.textContent = 'статья недоступна.'
       return
     }
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
@@ -116,7 +130,7 @@ async function load() {
     if (isArticle) renderArticle(data)
     else renderList(data)
   } catch {
-    status.textContent = isArticle ? 'Не удалось загрузить статью.' : 'Не удалось загрузить список статей.'
+    status.textContent = isArticle ? 'не удалось загрузить статью.' : 'не удалось загрузить список статей.'
   }
 }
 

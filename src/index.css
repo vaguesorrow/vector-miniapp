@@ -1,15 +1,79 @@
+@font-face {
+  font-family: "Arial Narrow";
+  src: url("./assets/arialnarrow.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Arial Narrow";
+  src: url("./assets/arialnarrow_italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Arial Narrow Article";
+  src: url("./assets/arialnarrow_bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Arial Narrow Article";
+  src: url("./assets/arialnarrow_bolditalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   --accent: #ffe100;
   --ink: #000;
   --paper: #fff;
-  font: 18px/1.45 "Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif;
+  --text-h1: calc(100vw * 64 / 1728);
+  --text-h2: calc(100vw * 40 / 1728);
+  --text-h3: calc(100vw * 40 / 1728);
+  --text-p: calc(100vw * 24 / 1728);
+  font-family: "Arial Narrow", Arial, Helvetica, sans-serif;
+  font-synthesis: none;
   color: var(--ink);
   background: var(--paper);
 }
 
 * { box-sizing: border-box; }
 
-body { margin: 0; }
+@media (min-width: 768px) and (max-width: 1199px) {
+  :root {
+    --text-h1: max(2.125rem, calc(100vw * 64 / 1728));
+    --text-h2: max(1.625rem, calc(100vw * 40 / 1728));
+    --text-h3: max(1.5rem, calc(100vw * 40 / 1728));
+    --text-p: max(1.125rem, calc(100vw * 24 / 1728));
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --text-h1: 2.125rem;
+    --text-h2: 1.625rem;
+    --text-h3: 1.5rem;
+    --text-p: 1.125rem;
+  }
+}
+
+body {
+  margin: 0;
+  font-size: var(--text-p);
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+button {
+  font: inherit;
+}
 
 a { color: inherit; }
 
@@ -27,26 +91,31 @@ a:focus-visible {
   padding-block: 12px;
   background: var(--accent);
   border-bottom: 1px solid currentColor;
-  font-size: 1.4rem;
-  font-weight: 700;
 }
+
+.brand { display: inline-flex; vertical-align: middle; }
+.brand img { display: block; width: auto; height: 40px; }
 
 main {
   padding-block: 24px 48px;
   overflow-wrap: anywhere;
 }
 
-h1, h2 {
-  margin: 0;
-  line-height: 1.05;
+h1, h2, h3, h4, h5, h6 { font-weight: 400; }
+
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
+
+body[data-page="index"] main > h1 { margin: 0 0 .65em; }
+
+article { line-height: 1.45; }
+article h1 {
+  margin: .65em 0 .35em;
+  line-height: 1.08;
 }
 
-h1 {
-  margin-bottom: 24px;
-  font-size: clamp(2.25rem, 7vw, 3.5rem);
-}
-
-h2 { font-size: 1.5rem; }
+article > .cover { margin: 1.2em 0; }
 
 .cards {
   display: grid;
@@ -66,7 +135,15 @@ h2 { font-size: 1.5rem; }
 
 .card-copy { padding: 16px; }
 
-.card-copy p { margin: 8px 0 0; }
+.card-copy h2 {
+  margin: 0 0 .4em;
+  line-height: 1.1;
+}
+
+.card-copy p {
+  margin: 0;
+  line-height: 1.3;
+}
 
 .cover {
   display: block;
@@ -81,15 +158,31 @@ h2 { font-size: 1.5rem; }
 }
 
 .back {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
   margin-bottom: 24px;
   padding: 9px 12px;
   background: var(--accent);
   border: 1px solid currentColor;
-  font-weight: 700;
 }
 
-.article-body { margin-top: 24px; }
+.back img {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  transform: scaleX(-1);
+}
+
+.article-body {
+  margin-top: 24px;
+  hyphens: none;
+  word-break: normal;
+  overflow-wrap: normal;
+  white-space: normal;
+}
+
+.article-body a[data-long-url] { overflow-wrap: anywhere; }
 
 .article-body img { max-width: 100%; height: auto; }
 
@@ -108,3 +201,26 @@ h2 { font-size: 1.5rem; }
 .article-body .ql-align-center { text-align: center; }
 .article-body .ql-align-right { text-align: right; }
 .article-body .ql-align-justify { text-align: justify; }
+
+.article-body :is(strong, b) {
+  font-family: "Arial Narrow Article", "Arial Narrow", Arial, sans-serif;
+  font-weight: 700;
+}
+
+.article-body .ql-editor {
+  white-space: normal;
+  overflow-wrap: normal;
+}
+
+.article-body .ql-editor > :where(p, ol, pre, blockquote, h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+}
+
+.article-body .ql-editor > * + * { margin-top: .65em; }
+
+.article-body .ql-snow .ql-editor h1 { font-size: 2em; }
+.article-body .ql-snow .ql-editor h2 { font-size: 1.5em; }
+.article-body .ql-snow .ql-editor h3 { font-size: 1.17em; }
+.article-body .ql-snow .ql-editor h4 { font-size: 1em; }
+.article-body .ql-snow .ql-editor h5 { font-size: .83em; }
+.article-body .ql-snow .ql-editor h6 { font-size: .67em; }

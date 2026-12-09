@@ -27,7 +27,7 @@ API_BASE_URL=http://127.0.0.1:3000 npm start
 
 ### Cloudflare Pages и Telegram
 
-Создайте отдельный проект Pages `vector-miniapp` с предполагаемым адресом `https://vector-miniapp.pages.dev`. Для сборки из Git укажите корень отдельного репозитория, команду `npm run build` и каталог результата `docs`. Для ручной сборки выполните следующие команды.
+Создайте отдельный проект Pages `vector-miniapp` с предполагаемым адресом `https://vector-miniapp.pages.dev`. Подключите репозиторий к Cloudflare Pages через Git. В настройках сборки укажите корень репозитория, Node.js 22, команду `npm run build` и каталог результата `docs`. Каталог `docs/` создаётся сборкой и исключён из Git. CI проверяет ту же сборку на чистом checkout. Для ручной сборки выполните следующие команды.
 
 ```sh
 cd /home/vaguesorrow/vector-miniapp

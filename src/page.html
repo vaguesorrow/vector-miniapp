@@ -3,19 +3,26 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><%= page === 'index' ? 'Статьи' : 'Статья' %> — Вектор</title>
+    <title><%= page === 'index' ? 'статьи' : 'статья' %> — Вектор</title>
   </head>
   <body data-page="<%= page %>">
     <header class="masthead">
-      <div class="wrap">Вектор</div>
+      <div class="wrap">
+        <a class="brand" href="./">
+          <img src="<%= require('./assets/vector-mark.svg') %>" alt="Вектор" width="83" height="40">
+        </a>
+      </div>
     </header>
     <main class="wrap">
       <% if (page === 'article') { %>
-      <a class="back" href="./">← К статьям</a>
+      <a class="back" href="./">
+        <img src="<%= require('./assets/vector-arrow.svg') %>" alt="" width="24" height="24">
+        <span>к статьям</span>
+      </a>
       <% } else { %>
-      <h1>Статьи</h1>
+      <h1>статьи</h1>
       <% } %>
-      <p id="status" role="status">Загрузка…</p>
+      <p id="status" role="status">загрузка…</p>
       <div id="content"></div>
     </main>
   </body>
